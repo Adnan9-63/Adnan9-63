@@ -20,10 +20,8 @@
     <a href="https://www.kaggle.com/mdadnan96">
       <img src="https://img.shields.io/badge/Kaggle-mdadnan96-00C9A7?style=flat-square&logo=kaggle&logoColor=white&labelColor=161b22" alt="Kaggle" />
     </a>
-    <a href="https://leetcode.com/adnan966">
-      <img src="https://img.shields.io/badge/LeetCode-adnan966-00C9A7?style=flat-square&logo=leetcode&logoColor=white&labelColor=161b22" alt="LeetCode" />
-    </a>
-    <a href="mailto:muhammad1414114@gmail.com">
+ 
+  <a href="mailto:muhammad1414114@gmail.com">
       <img src="https://img.shields.io/badge/Email-Contact-00C9A7?style=flat-square&logo=gmail&logoColor=white&labelColor=161b22" alt="Email" />
     </a>
   </p>
@@ -112,10 +110,7 @@ Rather than treating libraries as black boxes, I maintain open-source repositori
 
 ## 📊 Consistency & Algorithmic Practice
 
-<div align="center">
-  <img height="170" src="https://streak-stats.demolab.com?user=Adnan9-63&hide_border=true&background=0d1117&stroke=00C9A7&ring=2C5364&fire=00C9A7&currStreakLabel=00C9A7&sideLabels=8b949e&dates=6b7280&currStreakNum=e6edf3&sideNums=e6edf3" alt="GitHub Streak" />
-  <img height="170" src="https://leetcard.jacoblin.cool/adnan966?theme=dark&font=JetBrains%20Mono&ext=contest" alt="LeetCode Stats" />
-</div>
+
 
 <p align="center">
   <sub><em>"Build from first principles. Verify under adversarial conditions. Ship to production."</em></sub>
