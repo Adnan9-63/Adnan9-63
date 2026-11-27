@@ -70,7 +70,7 @@ Rather than treating libraries as black boxes, I maintain open-source repositori
 
 | Repository / Initiative | Scope & Technical Focus | Status / Milestone |
 | :--- | :--- | :--- |
-| **[300-Days-of-AI-ML](https://github.com/Adnan9-63/300-Days-of-AI-ML)** | End-to-end progression from statistical foundations and unsupervised clustering (`K-Means`, `DBSCAN`, `Agglomerative`) to **PyTorch Deep Learning architectures built from scratch**. | **Day 230 / 300** (`77%`) <br> `███████████████████████░░░░░░░` |
+| **[300-Days-of-AI-ML](https://github.com/Adnan9-63/300-Days-of-AI-ML)** | End-to-end progression from statistical foundations and unsupervised clustering (`K-Means`, `DBSCAN`, `Agglomerative`) to **PyTorch Deep Learning architectures built from scratch**. | **Day 267 / 300** (`77%`) <br> `█████████████████████████░░░░░` |
 | **[deep-ml-journey](https://github.com/Adnan9-63/deep-ml-journey)** | Daily from-scratch implementations of linear algebra kernels, optimization routines, and ML algorithms in pure `NumPy` and `PyTorch`. | Active Daily Repository |
 | **[@Buildingcoolstuff](https://github.com/Buildingcoolstuff)** | Engineering organization for open-source developer tools (including **Codecritter**), applied AI workflows, and reproducible backend systems. | Lead Maintainer |
 | **Open Source Connect India 2026** | Contributing to open-source Python backend infrastructure, automated security tooling, and reproducible ML workflows. | Selected Official Contributor |
