@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 38" width="100%" height="38">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0" y="11" width="6" height="6" rx="1" fill="#e5484d"/>
+  <text x="16" y="18" fill="#f0f6fc" font-size="11" font-weight="600" letter-spacing="2.6" class="mono">OPEN SOURCE</text>
+  <text x="880" y="18" text-anchor="end" fill="#6e7681" font-size="10.5" letter-spacing="1.8" class="mono">開放 // UPSTREAM</text>
+  <line x1="0" y1="30" x2="880" y2="30" stroke="#21262d" stroke-width="1"/>
+</svg>

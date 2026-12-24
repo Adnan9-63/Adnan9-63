@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" width="100%" height="286">
+  <defs>
+    <style>
+      .serif { font-family: Georgia, "Times New Roman", Times, serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .rot-cw { transform-origin: 0px 0px; animation: cw 52s linear infinite; }
+      .rot-ccw { transform-origin: 0px 0px; animation: ccw 34s linear infinite; }
+      .rot-inner { transform-origin: 0px 0px; animation: cw 16s linear infinite; }
+      .pulse { animation: breathe 2.6s ease-in-out infinite; }
+      .sonar { transform-origin: 0px 0px; animation: ping 3.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      @keyframes cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes ping { 0% { transform: scale(1); opacity: 0.65; } 100% { transform: scale(2.8); opacity: 0; } }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="285" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Top metadata bar -->
+  <text x="36" y="38" fill="#6b7280" font-size="10.5" letter-spacing="2.2" class="mono">AI SYSTEMS &amp; SECURITY  /  IIT PATNA</text>
+  <circle cx="578" cy="34" r="3.4" fill="#c8322b" class="pulse"/>
+  <text x="590" y="38" fill="#4b5563" font-size="10.5" letter-spacing="1.8" class="mono">INTERN @ FOSSEE OSDAG (IITB)</text>
+
+  <!-- Editorial display name -->
+  <text x="34" y="130" fill="#111827" font-size="68" font-style="italic" font-weight="400" letter-spacing="-1" class="serif">Md</text>
+  <text x="34" y="196" fill="#111827" font-size="68" font-style="italic" font-weight="400" letter-spacing="-1" class="serif">Adnan</text>
+
+  <!-- Crisp bottom strip -->
+  <line x1="36" y1="234" x2="530" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="36" y="258" fill="#6b7280" font-size="10.5" letter-spacing="1.6" class="mono">FORMAL VERIFICATION · CALIBRATED SECURITY ML · MCP</text>
+
+  <!-- Right Japanese Ink / Shonen Geometric Seal -->
+  <g transform="translate(716, 152)">
+    <!-- Outer sealing ring -->
+    <g class="rot-cw">
+      <circle cx="0" cy="0" r="96" fill="none" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle cx="0" cy="0" r="84" fill="none" stroke="#d1d5db" stroke-width="0.9"/>
+      <line x1="92.0" y1="0.0" x2="101.0" y2="0.0" stroke="#c8322b" stroke-width="1.4"/><line x1="82.3" y1="47.5" x2="87.5" y2="50.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="47.5" y1="82.3" x2="50.5" y2="87.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="0.0" y1="92.0" x2="0.0" y2="101.0" stroke="#c8322b" stroke-width="1.4"/><line x1="-47.5" y1="82.3" x2="-50.5" y2="87.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="-82.3" y1="47.5" x2="-87.5" y2="50.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="-92.0" y1="0.0" x2="-101.0" y2="0.0" stroke="#c8322b" stroke-width="1.4"/><line x1="-82.3" y1="-47.5" x2="-87.5" y2="-50.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="-47.5" y1="-82.3" x2="-50.5" y2="-87.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="-0.0" y1="-92.0" x2="-0.0" y2="-101.0" stroke="#c8322b" stroke-width="1.4"/><line x1="47.5" y1="-82.3" x2="50.5" y2="-87.5" stroke="#9ca3af" stroke-width="0.9"/><line x1="82.3" y1="-47.5" x2="87.5" y2="-50.5" stroke="#9ca3af" stroke-width="0.9"/>
+    </g>
+
+    <!-- Middle arcane hexagram -->
+    <g class="rot-ccw">
+      <polygon points="0.0,-68.0 58.9,-34.0 58.9,34.0 0.0,68.0 -58.9,34.0 -58.9,-34.0" fill="none" stroke="#9ca3af" stroke-width="0.85" opacity="0.65"/>
+      <polygon points="0,-68 58.9,34 -58.9,34" fill="none" stroke="#d1d5db" stroke-width="0.8"/>
+      <polygon points="0,68 58.9,-34 -58.9,-34" fill="none" stroke="#d1d5db" stroke-width="0.8"/>
+    </g>
+
+    <!-- Inner tomoe ring -->
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#9ca3af" stroke-width="0.9" opacity="0.75"/>
+    <g class="rot-inner">
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#c8322b" stroke-width="0.85" opacity="0.55"/>
+      <g transform="rotate(0)"><circle cx="0" cy="-34" r="3.4" fill="#c8322b"/><path d="M 0 -37.4 C 5.2 -36.8 6.4 -31.8 2.6 -29.6 C 4.2 -32.4 2.8 -34.6 0 -34.6 Z" fill="#c8322b"/></g><g transform="rotate(120)"><circle cx="0" cy="-34" r="3.4" fill="#c8322b"/><path d="M 0 -37.4 C 5.2 -36.8 6.4 -31.8 2.6 -29.6 C 4.2 -32.4 2.8 -34.6 0 -34.6 Z" fill="#c8322b"/></g><g transform="rotate(240)"><circle cx="0" cy="-34" r="3.4" fill="#c8322b"/><path d="M 0 -37.4 C 5.2 -36.8 6.4 -31.8 2.6 -29.6 C 4.2 -32.4 2.8 -34.6 0 -34.6 Z" fill="#c8322b"/></g>
+    </g>
+
+    <!-- Core sonar + hanko dot -->
+    <circle cx="0" cy="0" r="9" fill="none" stroke="#c8322b" stroke-width="1" class="sonar"/>
+    <circle cx="0" cy="0" r="5" fill="#c8322b"/>
+  </g>
+</svg>
