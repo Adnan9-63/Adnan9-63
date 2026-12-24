@@ -6,27 +6,27 @@
 <br><br>
 
 BS-MS in AI &amp; Cyber Security at IIT Patna, Winter Research Intern at FOSSEE Osdag (IIT Bombay), and maintainer at [@Buildingcoolstuff](https://github.com/Buildingcoolstuff).
-I work on AI and security pipelines where outputs have to hold up under formal checks and low false-positive budgets, not just look right in a demo.
+I build AI and security systems where outputs have to survive formal verification and tight false-positive budgets, not just look convincing in a demo.
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/record-dark.svg">
-  <img src="assets/record-light.svg" width="100%" alt="Ledger: FOSSEE Osdag intern, RookieCTF 1st place, 37 merged PRs & 26 reviews, BYTEHACK 1st place, Adobe Hackathon Top 9%, IIT Patna BS-MS.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/instruments-dark.svg">
+  <img src="assets/instruments-light.svg" width="100%" alt="2026 Topographic Ascent (IIT Patna, RookieCTF 1st Place, 37 Merged PRs, FOSSEE IITB) and Thinking-State Pixel Core.">
 </picture>
 
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/signal-dark.svg">
-  <img src="assets/signal-light.svg" width="100%" alt="Cadence: 52-week GitHub contribution seismograph and activity matrix.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" width="100%" alt="Signal: 52-week GitHub contribution pixel matrix.">
 </picture>
 
 <br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/oss-dark.svg">
-  <img src="assets/oss-light.svg" width="100%" alt="Open source">
+  <img src="assets/oss-light.svg" width="100%" alt="Open Source">
 </picture>
 
 **StratosphereLinuxIPS** &nbsp;<sub>network intrusion prevention · 917 ★</sub><br>
@@ -42,26 +42,26 @@ Approved + `/lgtm`: [#755](https://github.com/kubeflow/mcp-server/pull/755) (`mc
 [#216](https://github.com/aboutcode-org/univers/pull/216) · [#217](https://github.com/aboutcode-org/univers/pull/217) (`univers`) &nbsp;·&nbsp; [#2475](https://github.com/aboutcode-org/vulnerablecode/pull/2475) · [#2482](https://github.com/aboutcode-org/vulnerablecode/pull/2482) · [#2507](https://github.com/aboutcode-org/vulnerablecode/pull/2507) (`vulnerablecode`)
 
 **FOSSEE Osdag** &nbsp;<sub>IIT Bombay · Winter Research Intern</sub><br>
-Auditing `validator.py` NaN/type bounds and dead keys, OpenSees analyzer test suites, and CI workflows. Filed upstream diagnostic reports [#262](https://github.com/Nidhikhare12/OsdagBridge/issues/262)–[#266](https://github.com/Nidhikhare12/OsdagBridge/issues/266).
+Auditing `validator.py` engineering bounds, OpenSees analyzer test suites, and CI workflows. Filed upstream diagnostic reports [#262](https://github.com/Nidhikhare12/OsdagBridge/issues/262)–[#266](https://github.com/Nidhikhare12/OsdagBridge/issues/266).
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
-  <img src="assets/work-light.svg" width="100%" alt="Selected systems">
+  <img src="assets/work-light.svg" width="100%" alt="Selected Systems">
 </picture>
 
 **[KayaGraph MCP](https://github.com/Adnan9-63/kayagraph-mcp)** &nbsp;<sub>Z3 SMT · NumPy Monte Carlo · Docling · Ollama · 11-tool MCP</sub><br>
-Air-gapped procurement verification server. Instead of trusting an LLM on budget limits and policy clauses, it checks extracted constraints with a Z3 SMT solver and 10,000 PERT/Beta Monte Carlo trials over local `qwen3:4b`.
+Air-gapped procurement verification server. Instead of trusting an LLM on budget limits and compliance clauses, it proves constraints with Z3 SMT and 10,000 PERT/Beta Monte Carlo trials over local `qwen3:4b`.
 
 **[UNSW-NB15 Flow False-Alarm Baseline](https://github.com/Adnan9-63/unsw-flow-false-alarm-baseline)** &nbsp;<sub>Isolation Forest · HistGradientBoosting · Clopper-Pearson</sub><br>
-Network intrusion detection built to cut alert fatigue rather than overfit leaderboard accuracy. Benign-only anomaly scoring stacked with gradient boosting hits 0.9849 ROC-AUC while threshold calibration drops benign false positives from 26.58% to 2.06%.
+Network intrusion detection engineered to crush alert fatigue. Benign-only anomaly scoring stacked with gradient boosting reaches 0.9849 ROC-AUC while threshold calibration drops benign false positives from 26.58% to 2.06%.
 
 **[Sentinel](https://github.com/Adnan9-63/Sentinel)** &nbsp;<sub>Isolation Forest · GBDT · EVT · Graph Clustering · FastAPI · MCP</sub><br>
-Merchant fraud-ring and abuse-spike engine backed by a hash-chained audit ledger. Schema-bound LLM reasoning runs only on ambiguous edge cases, tested against a 21-case adversarial suite.
+Merchant fraud-ring and abuse-spike engine guarded by a hash-chained audit ledger. Schema-bound LLM reasoning engages only on ambiguous edge cases, tested against a 21-case adversarial suite.
 
 **[AgentLens](https://github.com/Buildingcoolstuff/agentlens)** &nbsp;<sub>TypeScript · MCP · CLI · UCP / ACP / Beckn</sub><br>
-Open-source GEO and Agentic Web MCP server auditing how autonomous agents discover and transact with web services. Built across 16 merged PRs and indexed on the M8ven Trust Index.
+Open-source GEO and Agentic Web MCP server evaluating how autonomous agents discover and transact with web services. Shipped across 16 merged PRs and indexed on the M8ven Trust Index.
 
 **[Life Tracker](https://github.com/Adnan9-63/life-tracker)** &nbsp;<sub>React · Vite · Tailwind · CI green · 13 forks</sub><br>
 Offline-capable 60-year life journal and habit PWA. Maintained through 27 PRs and 56 scoped issues, reviewing and merging 14 external contributor PRs. [Live ↗](https://life-tracker-byadnan.netlify.app)
@@ -81,6 +81,6 @@ Daily public engineering log moving from classical ML and raw NumPy kernels to P
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="Verify before trust. Write from scratch. Patna, India.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/nightdive-dark.svg">
+  <img src="assets/nightdive-light.svg" width="100%" alt="Night Dive Pixel Animation — Verify before trust. Patna, India.">
 </picture>

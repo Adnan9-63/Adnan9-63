@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 38" width="100%" height="38">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 34" width="100%" height="34">
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0" y="11" width="6" height="6" rx="1" fill="#D13B2E"/>
-  <text x="16" y="18" fill="#F2EDE4" font-size="11" font-weight="600" letter-spacing="2.6" class="mono">ELSEWHERE</text>
-  <text x="880" y="18" text-anchor="end" fill="#736A60" font-size="10.5" letter-spacing="1.8" class="mono">所在 // LINKS</text>
-  <line x1="0" y1="30" x2="880" y2="30" stroke="#24201C" stroke-width="1"/>
+  <rect x="0" y="9" width="5" height="5" rx="1" fill="#E11D2E"/>
+  <text x="14" y="15" fill="#F4F4F2" font-size="10.5" font-weight="600" letter-spacing="2.4" class="mono">ELSEWHERE</text>
+  <text x="880" y="15" text-anchor="end" fill="#5E5E58" font-size="10" letter-spacing="1.6" class="mono">03 // LINKS</text>
+  <line x1="0" y1="26" x2="880" y2="26" stroke="#1D1D1B" stroke-width="1"/>
 </svg>
