@@ -27,6 +27,14 @@ THEMES = {
         "contour_hi": "#8C8C84",
         "levels": ["#131312", "#2D2D2A", "#666660", "#D4D4CE", "#E11D2E"],
         "scan_bg": "#000000",
+        "sprite": {
+            "W": "#F4F4F2",  # hair highlight / blade glint / collar
+            "H": "#B5B5AD",  # ash-gray hair / steel bevel
+            "S": "#E8D8BE",  # warm bone skin
+            "R": "#E11D2E",  # headband star / anti-magic crimson edge
+            "D": "#262624",  # black cloak / headband / greatsword core
+            "G": "#5E5E58",  # cloak folds / hilt / crossguard
+        },
     },
     "light": {
         "plate": "#FBFBF9",
@@ -44,6 +52,14 @@ THEMES = {
         "contour_hi": "#5A5A54",
         "levels": ["#F0EFEA", "#D4D3CD", "#96968E", "#2E2E2B", "#C81E2B"],
         "scan_bg": "#FFFFFF",
+        "sprite": {
+            "W": "#FFFFFF",
+            "H": "#96968E",
+            "S": "#DEC5A1",
+            "R": "#C81E2B",
+            "D": "#171715",
+            "G": "#4A4A46",
+        },
     },
 }
 
@@ -88,7 +104,6 @@ def fetch_contributions():
         except Exception as exc:
             print(f"GraphQL fetch skipped ({exc}); using calibrated local preview.")
 
-    # Calibrated preview matching your real 2026 Oct-Dec surge until Actions syncs
     weeks = []
     for w in range(52):
         col = []
@@ -114,7 +129,6 @@ def hero_svg(t):
     half_w = (cols - 1) * pitch / 2.0
     half_h = (rows - 1) * pitch / 2.0
 
-    # Tilt eye -13 deg for sharp manga impact silhouette
     theta = math.radians(-13.0)
     cos_t, sin_t = math.cos(theta), math.sin(theta)
 
@@ -128,11 +142,9 @@ def hero_svg(t):
             if rad > 1.0:
                 continue
 
-            # Rotated coordinates for the anime impact eye
             ex = nx * cos_t - ny * sin_t
             ey = nx * sin_t + ny * cos_t
 
-            # Almond eye curves (wider, dramatic upper lash arc)
             if abs(ex) <= 0.80:
                 arch = max(0.0, 1.0 - (ex / 0.80) ** 2)
                 y_top = -0.37 * (arch ** 0.85) - 0.02
@@ -141,36 +153,27 @@ def hero_svg(t):
                 y_top, y_bot = 1.0, -1.0
 
             in_eye = (abs(ex) <= 0.78) and (y_top <= ey <= y_bot)
-            # Thick top manga lash gap
             in_lash = (abs(ex) <= 0.82) and (y_top - 0.11 <= ey < y_top)
 
-            # Iris & pupil (slightly shifted for intense lock-on gaze)
             ix, iy = ex - 0.07, ey - 0.01
             r_iris = math.hypot(ix, iy)
-
-            # 4-point Asta headband star rays in outer crimson field
             star_ray = (abs(nx) * abs(ny) < 0.028) and (rad > 0.56) and (rad < 0.96)
 
             px = round(cx_center + dx, 1)
             py = round(cy_center + dy, 1)
-
-            # Determine phosphor dot color, radius, and animation wave group
-            wave_idx = (c_i + r_i) % 4
-            cls = f"w{wave_idx}"
+            cls = f"w{(c_i + r_i) % 4}"
 
             if in_lash:
-                continue  # Negative space ink lash outline
+                continue
             elif in_eye:
                 if 0.145 <= r_iris <= 0.245:
-                    continue  # Stark black iris ring (impact frame contrast)
+                    continue
                 elif r_iris < 0.145:
-                    # Glowing crimson pupil + 1 white specular catchlight
                     if ix < -0.02 and iy < -0.02 and r_iris > 0.05:
                         color, radius, cls = t["ink"], 2.3, "eye-core"
                     else:
                         color, radius, cls = t["accent"], 2.4, "eye-core"
                 else:
-                    # Bright chalk-white sclera phosphor dots
                     color, radius = t["ink"], 2.15
             else:
                 if star_ray:
@@ -184,17 +187,18 @@ def hero_svg(t):
 
             dots.append(f'<circle cx="{px}" cy="{py}" r="{radius}" fill="{color}" class="{cls}"/>')
 
-    # Subtle CRT horizontal scanline mask over the medallion
-    scanlines = []
-    for y_s in range(38, 244, 4):
-        scanlines.append(
-            f'<line x1="582" y1="{y_s}" x2="810" y2="{y_s}" stroke="{t["scan_bg"]}" stroke-width="1" opacity="0.28"/>'
-        )
+    scanlines = [
+        f'<line x1="582" y1="{y_s}" x2="810" y2="{y_s}" stroke="{t["scan_bg"]}" stroke-width="1" opacity="0.28"/>'
+        for y_s in range(38, 244, 4)
+    ]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" height="280">
   <defs>
     <clipPath id="heroClip">
       <rect x="0.5" y="0.5" width="879" height="279" rx="16"/>
+    </clipPath>
+    <clipPath id="crtMedallionClip">
+      <ellipse cx="696" cy="140" rx="102" ry="88"/>
     </clipPath>
     <radialGradient id="crtGlow" cx="79%" cy="50%" r="28%">
       <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.16"/>
@@ -214,7 +218,7 @@ def hero_svg(t):
       @keyframes pulseDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
       @keyframes crtWave {{ 0%, 100% {{ opacity: 0.96; }} 50% {{ opacity: 0.42; }} }}
       @keyframes coreLock {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.65; }} }}
-      @keyframes beamY {{ 0% {{ transform: translateY(-20px); opacity: 0; }} 15% {{ opacity: 0.22; }} 85% {{ opacity: 0.22; }} 100% {{ transform: translateY(230px); opacity: 0; }} }}
+      @keyframes beamY {{ 0% {{ transform: translateY(-20px); opacity: 0; }} 15% {{ opacity: 0.22; }} 85% {{ opacity: 0.22; }} 100% {{ transform: translateY(210px); opacity: 0; }} }}
     </style>
   </defs>
 
@@ -222,23 +226,21 @@ def hero_svg(t):
     <rect width="880" height="280" fill="{t["plate"]}"/>
     <rect width="880" height="280" fill="url(#crtGlow)"/>
 
-    <!-- Top micro status bar -->
     <text x="40" y="40" fill="{t["muted"]}" font-size="10.5" letter-spacing="2" class="mono">ADNAN9-63  /  IIT PATNA</text>
     <rect x="40" y="54" width="6" height="6" rx="1" fill="{t["accent"]}" class="blink"/>
     <text x="54" y="60.5" fill="{t["sub"]}" font-size="10.5" letter-spacing="1.4" class="mono">WINTER INTERN · FOSSEE OSDAG (IIT BOMBAY)</text>
 
-    <!-- Crisp neo-grotesque display title -->
     <text x="38" y="148" fill="{t["ink"]}" font-size="62" font-weight="600" letter-spacing="-2.4" class="sans">Md Adnan</text>
     <text x="41" y="182" fill="{t["sub"]}" font-size="15" font-weight="400" letter-spacing="-0.1" class="sans">AI systems, formal verification &amp; calibrated security.</text>
 
-    <!-- Bottom hardware index strip -->
     <line x1="40" y1="222" x2="520" y2="222" stroke="{t["hairline"]}" stroke-width="1"/>
     <text x="40" y="246" fill="{t["muted"]}" font-size="10.5" letter-spacing="1.5" class="mono">911 CONTRIBS (2026)  ·  37 MERGED PRs  ·  DAY 295 / 300</text>
 
-    <!-- Right CRT Phosphor Medallion -->
     {"".join(dots)}
     {"".join(scanlines)}
-    <rect x="580" y="34" width="232" height="14" fill="{t["ink"]}" opacity="0.08" class="crt-beam"/>
+    <g clip-path="url(#crtMedallionClip)">
+      <rect x="590" y="48" width="212" height="12" fill="{t["ink"]}" opacity="0.10" class="crt-beam"/>
+    </g>
     <text x="696" y="258" text-anchor="middle" fill="{t["muted"]}" font-size="9.5" letter-spacing="2" class="mono">CRT // IMPACT_FRAME.01</text>
   </g>
 
@@ -248,18 +250,17 @@ def hero_svg(t):
 
 
 def instruments_svg(t, total):
-    """Side-by-side recent.design hardware cards: 3D Topographic Ascent + Checkerboard Pixel Thinking Sphere."""
-    # --- LEFT CARD: 3D TOPOGRAPHIC MOUNTAIN (x: 0..536, y: 0..316) ---
-    cx, base_y = 268.0, 214.0
+    """Side-by-side cards: 3D Topographic 2026->2027 Ascent + Checkerboard Pixel Thinking Sphere."""
+    # --- LEFT CARD: 3D TOPOGRAPHIC ASCENT (x: 0..536, y: 0..346) ---
+    cx, base_y = 268.0, 246.0
     compass_ticks = []
     for i in range(36):
         ang = math.radians(i * 10)
         is_maj = i % 9 == 0
-        r1 = 152 if is_maj else 158
-        r2 = 166
-        # Perspective ellipse scale (ry/rx = 0.31)
-        x1, y1 = cx + r1 * math.cos(ang), base_y + r1 * 0.31 * math.sin(ang)
-        x2, y2 = cx + r2 * math.cos(ang), base_y + r2 * 0.31 * math.sin(ang)
+        r1 = 154 if is_maj else 160
+        r2 = 168
+        x1, y1 = cx + r1 * math.cos(ang), base_y + r1 * 0.29 * math.sin(ang)
+        x2, y2 = cx + r2 * math.cos(ang), base_y + r2 * 0.29 * math.sin(ang)
         col = t["sub"] if is_maj else t["contour_lo"]
         w = "1.3" if is_maj else "0.9"
         compass_ticks.append(
@@ -267,44 +268,39 @@ def instruments_svg(t, total):
         )
 
     contours = []
-    num_layers = 21
+    num_layers = 23
     for layer in range(num_layers):
-        frac = layer / (num_layers - 1)  # 0 at base -> 1 at peak
-        # Bell/ridge profile curve
-        radius = 146.0 * ((1.0 - frac * 0.94) ** 0.88)
-        y_off = base_y - (frac ** 0.92) * 116.0
+        frac = layer / (num_layers - 1)
+        radius = 148.0 * ((1.0 - frac * 0.94) ** 0.86)
+        y_off = base_y - (frac ** 0.92) * 168.0
         x_shift = math.sin(frac * math.pi) * 6.0
 
         pts = []
         steps = 48
         for s in range(steps):
             ang = (2.0 * math.pi * s) / steps
-            # Organic mountain ridge ridges (stronger mid-elevation, smooth at summit)
             ridge = 1.0 + (1.0 - frac * 0.65) * (
                 0.13 * math.cos(2.0 * ang - 0.5)
                 + 0.08 * math.sin(3.0 * ang + 0.9)
                 + 0.04 * math.cos(5.0 * ang)
             )
             px = cx + x_shift + radius * ridge * math.cos(ang)
-            py = y_off + radius * ridge * 0.31 * math.sin(ang)
+            py = y_off + radius * ridge * 0.29 * math.sin(ang)
             pts.append(f"{px:.1f},{py:.1f}")
 
         if layer % 5 == 0 or layer == num_layers - 1:
-            stroke = t["contour_hi"]
-            sw = "1.1"
-        elif frac > 0.5:
-            stroke = t["contour_mid"]
-            sw = "0.85"
+            stroke, sw = t["contour_hi"], "1.05"
+        elif frac > 0.55:
+            stroke, sw = t["contour_mid"], "0.85"
         else:
-            stroke = t["contour_lo"]
-            sw = "0.8"
+            stroke, sw = t["contour_lo"], "0.8"
 
         contours.append(
             f'<polygon points="{" ".join(pts)}" fill="none" stroke="{stroke}" stroke-width="{sw}"/>'
         )
 
-    # --- RIGHT CARD: INCEPTION CHECKERBOARD PIXEL SPHERE (x: 552..880, y: 0..316) ---
-    scx, scy = 716.0, 148.0
+    # --- RIGHT CARD: INCEPTION CHECKERBOARD PIXEL SPHERE (x: 552..880, y: 0..346) ---
+    scx, scy = 716.0, 162.0
     cell = 11.0
     grid_n = 10
     start_gx = scx - (grid_n * cell) / 2.0
@@ -315,11 +311,9 @@ def instruments_svg(t, total):
         for gx in range(grid_n):
             px = start_gx + gx * cell
             py = start_gy + gy * cell
-            # Checkerboard phase groups so the sphere morphs cleanly between states
             parity = (gx + gy) % 2
             ring = int(math.hypot(gx - 4.5, gy - 4.5))
             if gx == 4 and gy == 4:
-                # Subtle single crimson pulse pixel at core
                 checker_cells.append(
                     f'<rect x="{px:.1f}" y="{py:.1f}" width="{cell:.1f}" height="{cell:.1f}" fill="{t["accent"]}" class="core-pix"/>'
                 )
@@ -336,7 +330,7 @@ def instruments_svg(t, total):
 
     total_str = f"{total:,}" if total is not None else "911"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" width="100%" height="316">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 346" width="100%" height="346">
   <defs>
     <clipPath id="sphereClip">
       <circle cx="{scx:.1f}" cy="{scy:.1f}" r="50"/>
@@ -345,12 +339,12 @@ def instruments_svg(t, total):
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
 
-      /* Topographic ascent animations */
-      .route-climb {{ stroke-dasharray: 5 5; animation: march 1.8s linear infinite; }}
-      .summit-ping {{ transform-origin: 0px 0px; animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }}
-      .scrubber {{ animation: scrub 7s ease-in-out infinite; }}
+      .route-done {{ stroke-dasharray: 5 5; animation: march 1.9s linear infinite; }}
+      .route-next {{ stroke-dasharray: 3 5; animation: march 2.8s linear infinite; }}
+      .camp-ping {{ transform-origin: 0px 0px; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }}
+      .summit-pulse {{ animation: summitGlow 2.8s ease-in-out infinite; }}
+      .scrubber {{ animation: scrub 7.5s ease-in-out infinite; }}
 
-      /* Inception checkerboard sphere state morphs (8s cycle) */
       .sphere-drift {{ transform-origin: 0px 0px; animation: subtleRot 16s linear infinite; }}
       .ch-a {{ animation: morphA 8s ease-in-out infinite; }}
       .ch-b {{ animation: morphB 8s ease-in-out infinite; }}
@@ -358,15 +352,15 @@ def instruments_svg(t, total):
       .ch-d {{ animation: morphD 8s ease-in-out infinite; }}
       .core-pix {{ animation: coreFlash 8s ease-in-out infinite; }}
 
-      /* Cycling monochrome thinking labels (4 states x 2s = 8s) */
       .st1 {{ opacity: 0; animation: stateCycle 8s ease-in-out infinite 0s; }}
       .st2 {{ opacity: 0; animation: stateCycle 8s ease-in-out infinite 2s; }}
       .st3 {{ opacity: 0; animation: stateCycle 8s ease-in-out infinite 4s; }}
       .st4 {{ opacity: 0; animation: stateCycle 8s ease-in-out infinite 6s; }}
 
       @keyframes march {{ from {{ stroke-dashoffset: 20; }} to {{ stroke-dashoffset: 0; }} }}
-      @keyframes ping {{ 0% {{ transform: scale(1); opacity: 0.85; }} 100% {{ transform: scale(3.2); opacity: 0; }} }}
-      @keyframes scrub {{ 0% {{ transform: translateX(0px); }} 50% {{ transform: translateX(355px); }} 100% {{ transform: translateX(0px); }} }}
+      @keyframes ping {{ 0% {{ transform: scale(1); opacity: 0.9; }} 100% {{ transform: scale(3.2); opacity: 0; }} }}
+      @keyframes summitGlow {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.45; }} }}
+      @keyframes scrub {{ 0% {{ transform: translateX(0px); }} 50% {{ transform: translateX(350px); }} 100% {{ transform: translateX(0px); }} }}
       @keyframes subtleRot {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
 
       @keyframes morphA {{ 0%, 100% {{ opacity: 0.95; }} 25% {{ opacity: 0.12; }} 50% {{ opacity: 0.85; }} 75% {{ opacity: 0.25; }} }}
@@ -383,64 +377,88 @@ def instruments_svg(t, total):
     </style>
   </defs>
 
-  <!-- ==================== LEFT CARD: 3D TOPOGRAPHIC ASCENT ==================== -->
-  <rect x="0.5" y="0.5" width="536" height="315" rx="16" fill="{t["plate"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- ==================== LEFT CARD: 3D TOPOGRAPHIC 2026->2027 ASCENT ==================== -->
+  <rect x="0.5" y="0.5" width="536" height="345" rx="16" fill="{t["plate"]}" stroke="{t["border"]}" stroke-width="1"/>
 
-  <!-- Card Header (Route Mont Blanc style) -->
+  <!-- Header & Legend -->
   <text x="26" y="34" fill="{t["ink"]}" font-size="14" font-weight="600" class="sans">Route</text>
-  <text x="72" y="34" fill="{t["muted"]}" font-size="14" font-weight="400" class="sans">2026 Ascent</text>
-  <circle cx="484" cy="29" r="10.5" fill="none" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="484" y="32.5" text-anchor="middle" fill="{t["muted"]}" font-size="10" class="mono">&lt;</text>
-  <circle cx="510" cy="29" r="10.5" fill="none" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="510" y="32.5" text-anchor="middle" fill="{t["muted"]}" font-size="10" class="mono">&gt;</text>
+  <text x="72" y="34" fill="{t["muted"]}" font-size="14" font-weight="400" class="sans">2026 — 2027 Ascent</text>
+  <g transform="translate(362, 30)" font-size="8.5" letter-spacing="1" class="mono">
+    <circle cx="0" cy="-3" r="2.6" fill="{t["ink"]}"/>
+    <text x="7" y="0" fill="{t["muted"]}">DONE</text>
+    <circle cx="52" cy="-3" r="2.6" fill="{t["accent"]}"/>
+    <text x="59" y="0" fill="{t["sub"]}">NOW</text>
+    <circle cx="98" cy="-3" r="2.6" fill="none" stroke="{t["accent"]}" stroke-width="1.2"/>
+    <text x="105" y="0" fill="{t["muted"]}">NEXT</text>
+  </g>
 
   <!-- Compass Base & 3D Contour Stack -->
-  <ellipse cx="{cx:.1f}" cy="{base_y:.1f}" rx="158" ry="49" fill="none" stroke="{t["hairline"]}" stroke-width="1"/>
+  <ellipse cx="{cx:.1f}" cy="{base_y:.1f}" rx="160" ry="46.4" fill="none" stroke="{t["hairline"]}" stroke-width="1"/>
   {"".join(compass_ticks)}
-  <text x="{cx:.1f}" y="{base_y + 62:.1f}" text-anchor="middle" fill="{t["muted"]}" font-size="8.5" class="mono">S</text>
-  <text x="{cx + 174:.1f}" y="{base_y + 3:.1f}" text-anchor="start" fill="{t["muted"]}" font-size="8.5" class="mono">E</text>
-  <text x="{cx - 174:.1f}" y="{base_y + 3:.1f}" text-anchor="end" fill="{t["muted"]}" font-size="8.5" class="mono">W</text>
+  <text x="{cx:.1f}" y="{base_y + 58:.1f}" text-anchor="middle" fill="{t["muted"]}" font-size="8" class="mono">S</text>
+  <text x="{cx + 176:.1f}" y="{base_y + 3:.1f}" text-anchor="start" fill="{t["muted"]}" font-size="8" class="mono">E</text>
+  <text x="{cx - 176:.1f}" y="{base_y + 3:.1f}" text-anchor="end" fill="{t["muted"]}" font-size="8" class="mono">W</text>
 
   {"".join(contours)}
 
-  <!-- Animated Ascent Path up the Ridge -->
-  <path d="M 244 242 Q 214 214 196 184 Q 248 164 318 152 Q 294 124 268 98"
-        fill="none" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.85" class="route-climb"/>
+  <!-- Completed Climb Trail (IIT Patna -> FOSSEE IITB) -->
+  <path d="M 244 274 Q 204 256 186 232 Q 260 222 336 206 Q 268 190 212 172 Q 266 158 312 144"
+        fill="none" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.88" class="route-done"/>
 
-  <!-- Waypoint 1: Start (IITP) -->
-  <circle cx="244" cy="242" r="7" fill="{t["ink"]}"/>
-  <text x="244" y="245.5" text-anchor="middle" fill="{t["plate"]}" font-size="9" font-weight="700" class="mono">S</text>
-  <text x="230" y="245" text-anchor="end" fill="{t["sub"]}" font-size="9.5" letter-spacing="1" class="mono">IIT PATNA</text>
+  <!-- Future 2027 Climb Trajectory (FOSSEE IITB -> LFX/GSoC -> Applied AI/CVPR Summit) -->
+  <path d="M 312 144 Q 266 128 232 112 Q 252 94 268 78"
+        fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-opacity="0.78" class="route-next"/>
 
-  <!-- Waypoint 2: RookieCTF #1 -->
-  <circle cx="196" cy="184" r="4.5" fill="{t["bone"]}" stroke="{t["plate"]}" stroke-width="1.5"/>
-  <text x="184" y="187" text-anchor="end" fill="{t["sub"]}" font-size="9.5" letter-spacing="1" class="mono">ROOKIECTF #1</text>
+  <!-- 1. Start: IIT Patna -->
+  <circle cx="244" cy="274" r="6.5" fill="{t["ink"]}"/>
+  <text x="244" y="277.2" text-anchor="middle" fill="{t["plate"]}" font-size="8.5" font-weight="700" class="mono">S</text>
+  <text x="231" y="277" text-anchor="end" fill="{t["sub"]}" font-size="9" letter-spacing="0.9" class="mono">IIT PATNA</text>
 
-  <!-- Waypoint 3: 37 Merged PRs -->
-  <circle cx="318" cy="152" r="4.5" fill="{t["ink"]}" stroke="{t["plate"]}" stroke-width="1.5"/>
-  <text x="330" y="155" text-anchor="start" fill="{t["sub"]}" font-size="9.5" letter-spacing="1" class="mono">37 MERGED PRs</text>
+  <!-- 2. RookieCTF & BYTEHACK -->
+  <circle cx="186" cy="232" r="4" fill="{t["bone"]}" stroke="{t["plate"]}" stroke-width="1.4"/>
+  <text x="174" y="235" text-anchor="end" fill="{t["sub"]}" font-size="9" letter-spacing="0.9" class="mono">ROOKIECTF · BYTEHACK #1</text>
 
-  <!-- Waypoint 4: Summit Beacon (FOSSEE IITB) -->
-  <g transform="translate(268, 98)">
-    <circle cx="0" cy="0" r="5" fill="none" stroke="{t["accent"]}" stroke-width="1.2" class="summit-ping"/>
-    <circle cx="0" cy="0" r="5" fill="{t["accent"]}" stroke="{t["plate"]}" stroke-width="1.5"/>
+  <!-- 3. 37 Merged PRs -->
+  <circle cx="336" cy="206" r="4" fill="{t["ink"]}" stroke="{t["plate"]}" stroke-width="1.4"/>
+  <text x="348" y="209" text-anchor="start" fill="{t["sub"]}" font-size="9" letter-spacing="0.9" class="mono">37 MERGED PRs</text>
+
+  <!-- 4. 300 Days AI/ML -->
+  <circle cx="212" cy="172" r="4" fill="{t["bone"]}" stroke="{t["plate"]}" stroke-width="1.4"/>
+  <text x="200" y="175" text-anchor="end" fill="{t["sub"]}" font-size="9" letter-spacing="0.9" class="mono">300 DAYS AI/ML</text>
+
+  <!-- 5. ACTIVE BASE CAMP: FOSSEE IITB [NOW] -->
+  <g transform="translate(312, 144)">
+    <circle cx="0" cy="0" r="4.8" fill="none" stroke="{t["accent"]}" stroke-width="1.2" class="camp-ping"/>
+    <circle cx="0" cy="0" r="4.8" fill="{t["accent"]}" stroke="{t["plate"]}" stroke-width="1.4"/>
   </g>
-  <text x="282" y="95" text-anchor="start" fill="{t["ink"]}" font-size="10" font-weight="600" letter-spacing="1" class="mono">FOSSEE IITB</text>
+  <text x="325" y="147" text-anchor="start" fill="{t["ink"]}" font-size="9.5" font-weight="700" letter-spacing="0.9" class="mono">FOSSEE IITB</text>
+  <text x="403" y="147" text-anchor="start" fill="{t["accent"]}" font-size="8.5" font-weight="700" letter-spacing="1" class="mono">[NOW]</text>
+
+  <!-- 6. FUTURE CAMP: LFX & GSoC '27 -->
+  <circle cx="232" cy="112" r="4.2" fill="{t["plate"]}" stroke="{t["bone"]}" stroke-width="1.5"/>
+  <text x="219" y="115" text-anchor="end" fill="{t["bone"]}" font-size="9" letter-spacing="0.9" class="mono">LFX · GSoC &apos;27</text>
+
+  <!-- 7. FUTURE SUMMIT: Applied AI / FDE / CVPR '27 -->
+  <g transform="translate(268, 78)" class="summit-pulse">
+    <polygon points="0,-6 6,0 0,6 -6,0" fill="{t["plate"]}" stroke="{t["accent"]}" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="1.8" fill="{t["accent"]}"/>
+  </g>
+  <text x="282" y="76" text-anchor="start" fill="{t["ink"]}" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">APPLIED AI · FDE &apos;27</text>
+  <text x="282" y="88" text-anchor="start" fill="{t["muted"]}" font-size="8" letter-spacing="1" class="mono">FROM-SCRATCH · CVPR TARGET</text>
 
   <!-- Bottom Playback Scrubber Bar -->
-  <circle cx="32" cy="288" r="9.5" fill="none" stroke="{t["border"]}" stroke-width="1"/>
-  <polygon points="30,284.5 36,288 30,291.5" fill="{t["ink"]}"/>
-  <line x1="54" y1="288" x2="420" y2="288" stroke="{t["hairline"]}" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="58" cy="288" r="3" fill="{t["ink"]}" class="scrubber"/>
-  <text x="512" y="291.5" text-anchor="end" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.2" class="mono">{total_str} CONTRIBS</text>
+  <circle cx="32" cy="318" r="9.5" fill="none" stroke="{t["border"]}" stroke-width="1"/>
+  <polygon points="30,314.5 36,318 30,321.5" fill="{t["ink"]}"/>
+  <line x1="54" y1="318" x2="416" y2="318" stroke="{t["hairline"]}" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="58" cy="318" r="3" fill="{t["ink"]}" class="scrubber"/>
+  <text x="512" y="321.5" text-anchor="end" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.2" class="mono">{total_str} CONTRIBS</text>
 
   <!-- ==================== RIGHT CARD: INCEPTION THINKING SPHERE ==================== -->
-  <rect x="552.5" y="0.5" width="327" height="315" rx="16" fill="{t["plate"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="552.5" y="0.5" width="327" height="345" rx="16" fill="{t["plate"]}" stroke="{t["border"]}" stroke-width="1"/>
 
   <text x="576" y="34" fill="{t["muted"]}" font-size="10" letter-spacing="2" class="mono">CORE STATE</text>
   <text x="856" y="34" text-anchor="end" fill="{t["accent"]}" font-size="10" font-weight="600" letter-spacing="1.4" class="mono">Z3 // MCP</text>
 
-  <!-- Shifting Monochrome Checkerboard Sphere -->
   <g clip-path="url(#sphereClip)">
     <g transform="translate({scx:.1f}, {scy:.1f})">
       <g class="sphere-drift">
@@ -452,16 +470,15 @@ def instruments_svg(t, total):
   </g>
   <circle cx="{scx:.1f}" cy="{scy:.1f}" r="50.5" fill="none" stroke="{t["border"]}" stroke-width="0.8"/>
 
-  <!-- Cycling Thinking-State Label -->
   <g text-anchor="middle" font-size="14" font-weight="500" letter-spacing="0.3" class="sans" fill="{t["sub"]}">
-    <text x="{scx:.1f}" y="238" class="st1">Verifying</text>
-    <text x="{scx:.1f}" y="238" class="st2">Calibrating</text>
-    <text x="{scx:.1f}" y="238" class="st3">Auditing</text>
-    <text x="{scx:.1f}" y="238" class="st4">Shipping</text>
+    <text x="{scx:.1f}" y="256" class="st1">Verifying</text>
+    <text x="{scx:.1f}" y="256" class="st2">Calibrating</text>
+    <text x="{scx:.1f}" y="256" class="st3">Auditing</text>
+    <text x="{scx:.1f}" y="256" class="st4">Shipping</text>
   </g>
 
-  <line x1="576" y1="268" x2="856" y2="268" stroke="{t["hairline"]}" stroke-width="1"/>
-  <text x="{scx:.1f}" y="291" text-anchor="middle" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.6" class="mono">PROOFS OVER GUESSES</text>
+  <line x1="576" y1="292" x2="856" y2="292" stroke="{t["hairline"]}" stroke-width="1"/>
+  <text x="{scx:.1f}" y="317" text-anchor="middle" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.6" class="mono">PROOFS OVER GUESSES</text>
 </svg>
 """
 
@@ -534,104 +551,175 @@ def activity_svg(t, total, weeks, is_live):
 
 
 def nightdive_svg(t):
-    """Night Dive pixel animation strip: 8-bit crimson-cloaked diver streaking through a dark pixel tunnel."""
-    # Parallax pixel tunnel dots (repeated across 0..1760 so seamless infinite scroll works)
+    """16-bit Pixel Asta Signature Dash (Demon-Slayer Greatsword + Anti-Magic Trail) through Night Dive tunnel."""
     far_dots = []
     near_dots = []
-    for i in range(44):
-        x = (i * 41 + 17) % 880
-        y = 18 + ((i * 29 + 11) % 86)
+    for i in range(48):
+        x = (i * 39 + 13) % 880
+        y = 14 + ((i * 29 + 11) % 106)
         fill = t["hairline"] if i % 3 else t["muted"]
         op = "0.55" if i % 3 else "0.35"
         for shift in (0, 880):
             far_dots.append(f'<rect x="{x + shift}" y="{y}" width="3" height="3" fill="{fill}" opacity="{op}"/>')
 
-    for i in range(28):
-        x = (i * 63 + 23) % 880
-        y = 22 + ((i * 37 + 7) % 78)
+    for i in range(30):
+        x = (i * 61 + 19) % 880
+        y = 18 + ((i * 37 + 7) % 98)
         fill = t["bone"] if i % 5 == 0 else t["muted"]
-        op = "0.6" if i % 5 == 0 else "0.28"
+        op = "0.62" if i % 5 == 0 else "0.30"
         for shift in (0, 880):
             near_dots.append(f'<rect x="{x + shift}" y="{y}" width="4" height="4" fill="{fill}" opacity="{op}"/>')
 
-    # Crisp 4px pixel-art diving figure (centered near x=512, y=56)
-    # Grid key: W = chalk white, R = crimson cape/accent, D = charcoal suit, B = warm bone spark
-    sprite_rows = [
-        "............WW..",
-        "..........WWWW..",
-        "........RRRRWW..",
-        "....RRRRRRRRDD..",
-        "..RRRRDDDDDDDDW.",
-        "....RRDDDDDD....",
-        "......DD..DD....",
+    # Regular Asta (NO Devil Union) dashing forward with his signature Demon-Slayer Greatsword
+    # Grid: 38 cols x 20 rows @ 4px per pixel = 152px x 80px
+    asta_base = [
+        ".............W..W.....................",
+        "...........W.HH.HH.W..................",
+        "..........WHHHHHHHH...................",
+        ".........WHHDDDDDDHW..................",
+        "..........DDDDDRRD....................",
+        "..........DDDDDDDD....................",
+        "...........HSSSWRS....................",
+        "......GGG...HSSSS.....................",
+        "....GGDDDDG.WDDDG...G.RRRRRRRRRRRR....",
+        "..GGDDDDDDDGWDDDD..GGGHHHHHHHHHHHHRR..",
+        "..DDDDDDDDDGDDDDWSSSGDDDDDDDDDDDDDHHR.",
+        "...GDDDDDDGGDDDDDSSGGDDDDWWWWWDDDDDHHR",
+        ".....GGDDDGGDDDDDWSSGDDDDDDDDDDDDDHHR.",
+        "...........GDDDDG..GGGHHHHHHHHHHHHRR..",
+        ".........GGDDDDG....G.RRRRRRRRRRRR....",
+        ".......GGDD..DDD......................",
+        ".....GGDD....GDDG.....................",
+        "....GDD.......GDDG....................",
+        "...GG..........GGD....................",
+        ".................G....................",
     ]
-    palette = {"W": t["ink"], "R": t["accent"], "D": t["sub"], "B": t["bone"]}
-    px_size = 4
-    ox, oy = 472, 46
-    sprite = []
-    for r_i, row in enumerate(sprite_rows):
-        for c_i, ch in enumerate(row):
-            if ch in palette:
-                sprite.append(
-                    f'<rect x="{ox + c_i * px_size}" y="{oy + r_i * px_size}" '
-                    f'width="{px_size}" height="{px_size}" fill="{palette[ch]}"/>'
-                )
 
-    # Pixel spark jet trail streaming diagonally down-left behind diver
+    # 2-frame pixel overlay: fluttering cape tail + crackling crimson anti-magic sparks on blade
+    flutter_a = [
+        (0, 10, "R"), (1, 10, "D"), (1, 11, "R"), (3, 12, "R"), (4, 12, "G"),
+        (7, 13, "R"), (8, 13, "R"), (20, 7, "R"), (20, 15, "R"),
+        (35, 7, "R"), (37, 9, "W"), (36, 14, "R"),
+    ]
+    flutter_b = [
+        (0, 9, "G"), (1, 9, "R"), (2, 11, "R"), (4, 13, "R"), (6, 13, "R"),
+        (8, 12, "G"), (23, 6, "R"), (29, 7, "W"), (33, 15, "R"),
+        (38, 11, "W"), (38, 10, "R"), (38, 12, "R"),
+    ]
+
+    pal = t["sprite"]
+    px = 4
+    ox, oy = 472, 34
+
+    def render_pixels(grid):
+        out = []
+        for r_i, row in enumerate(grid):
+            for c_i, ch in enumerate(row):
+                if ch in pal:
+                    out.append(
+                        f'<rect x="{ox + c_i * px}" y="{oy + r_i * px}" '
+                        f'width="{px}" height="{px}" fill="{pal[ch]}"/>'
+                    )
+        return "".join(out)
+
+    def render_overlay(pts):
+        return "".join(
+            f'<rect x="{ox + c * px}" y="{oy + r * px}" width="{px}" height="{px}" fill="{pal[ch]}"/>'
+            for c, r, ch in pts
+        )
+
+    # Dynamic multi-stream anti-magic crimson & warm-bone pixel dash wake trailing behind Asta
     trail_pts = [
-        (464, 62, t["bone"], "t1"), (456, 65, t["ink"], "t2"), (448, 67, t["accent"], "t1"),
-        (440, 70, t["bone"], "t3"), (430, 72, t["bone"], "t2"), (418, 75, t["ink"], "t1"),
-        (404, 78, t["accent"], "t3"), (390, 81, t["bone"], "t2"), (374, 84, t["bone"], "t1"),
-        (356, 87, t["sub"], "t3"), (338, 90, t["bone"], "t2"), (316, 93, t["sub"], "t1"),
-        # Secondary lower ember stream
-        (460, 70, t["bone"], "t2"), (448, 75, t["accent"], "t3"), (436, 79, t["bone"], "t1"),
-        (422, 84, t["sub"], "t2"), (406, 89, t["bone"], "t3"), (388, 94, t["sub"], "t1"),
-        # Upper stray sparks
-        (452, 56, t["accent"], "t3"), (436, 54, t["bone"], "t2"), (416, 58, t["sub"], "t1"),
+        # Upper slipstream
+        (464, 68, t["accent"], "t1"), (448, 66, t["bone"], "t2"), (430, 68, t["accent"], "t3"),
+        (410, 65, t["sub"], "t1"), (386, 67, t["bone"], "t2"), (360, 66, t["accent"], "t3"),
+        (332, 68, t["sub"], "t1"), (302, 67, t["bone"], "t2"), (268, 69, t["muted"], "t3"),
+        # Core high-energy crimson wake
+        (468, 78, t["ink"], "t2"), (456, 78, t["accent"], "t1"), (442, 79, t["bone"], "t3"),
+        (426, 78, t["accent"], "t2"), (408, 80, t["ink"], "t1"), (388, 79, t["accent"], "t3"),
+        (366, 81, t["bone"], "t2"), (342, 80, t["accent"], "t1"), (316, 82, t["sub"], "t3"),
+        (288, 81, t["bone"], "t2"), (256, 83, t["accent"], "t1"), (224, 82, t["muted"], "t3"),
+        # Lower diagonal slash embers
+        (460, 92, t["bone"], "t3"), (444, 96, t["accent"], "t1"), (424, 99, t["bone"], "t2"),
+        (402, 102, t["sub"], "t3"), (378, 104, t["accent"], "t1"), (352, 106, t["bone"], "t2"),
+        (322, 108, t["sub"], "t3"), (290, 109, t["muted"], "t1"),
+        # Forward blade wind-cut streaks ahead of the greatsword tip
+        (638, 74, t["ink"], "t1"), (646, 74, t["accent"], "t2"),
+        (636, 82, t["accent"], "t3"), (648, 82, t["bone"], "t1"),
     ]
     trails = [
         f'<rect x="{tx}" y="{ty}" width="4" height="4" fill="{col}" class="{cls}"/>'
         for tx, ty, col, cls in trail_pts
     ]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 140" width="100%" height="140">
+    # Long horizontal pixel speedlines slicing across the tunnel
+    speedlines = [
+        (140, 79, 58, t["accent"], "sl1"),
+        (210, 67, 42, t["bone"], "sl2"),
+        (170, 97, 50, t["muted"], "sl3"),
+        (658, 78, 36, t["accent"], "sl2"),
+    ]
+    sl_rects = [
+        f'<rect x="{sx}" y="{sy}" width="{sw}" height="2" fill="{col}" opacity="0.55" class="{cls}"/>'
+        for sx, sy, sw, col, cls in speedlines
+    ]
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="100%" height="156">
   <defs>
     <clipPath id="diveClip">
-      <rect x="0.5" y="0.5" width="879" height="139" rx="16"/>
+      <rect x="0.5" y="0.5" width="879" height="155" rx="16"/>
     </clipPath>
+    <radialGradient id="bladeAura" cx="67%" cy="50%" r="22%">
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="{t["plate"]}" stop-opacity="0"/>
+    </radialGradient>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-      .scroll-far {{ animation: driftLeft 18s linear infinite; }}
-      .scroll-near {{ animation: driftLeft 9s linear infinite; }}
-      .diver-bob {{ animation: bob 2.4s ease-in-out infinite; }}
-      .t1 {{ animation: flicker 1.2s steps(2) infinite 0.0s; }}
-      .t2 {{ animation: flicker 1.5s steps(2) infinite 0.4s; }}
-      .t3 {{ animation: flicker 1.1s steps(2) infinite 0.8s; }}
+      .scroll-far {{ animation: driftLeft 16s linear infinite; }}
+      .scroll-near {{ animation: driftLeft 7.5s linear infinite; }}
+      .asta-dash {{ animation: bob 1.8s ease-in-out infinite; }}
+      .frame-a {{ animation: stepA 0.45s steps(1) infinite; }}
+      .frame-b {{ animation: stepB 0.45s steps(1) infinite; }}
+      .t1 {{ animation: flicker 0.9s steps(2) infinite 0.0s; }}
+      .t2 {{ animation: flicker 1.1s steps(2) infinite 0.3s; }}
+      .t3 {{ animation: flicker 0.8s steps(2) infinite 0.6s; }}
+      .sl1 {{ animation: zip 1.6s linear infinite 0.0s; }}
+      .sl2 {{ animation: zip 1.3s linear infinite 0.5s; }}
+      .sl3 {{ animation: zip 1.9s linear infinite 0.9s; }}
       @keyframes driftLeft {{ from {{ transform: translateX(0px); }} to {{ transform: translateX(-880px); }} }}
       @keyframes bob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-4px); }} }}
-      @keyframes flicker {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.25; }} }}
+      @keyframes stepA {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+      @keyframes stepB {{ 0%, 49% {{ opacity: 0; }} 50%, 100% {{ opacity: 1; }} }}
+      @keyframes flicker {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.22; }} }}
+      @keyframes zip {{ 0% {{ transform: translateX(60px); opacity: 0; }} 25% {{ opacity: 0.7; }} 100% {{ transform: translateX(-180px); opacity: 0; }} }}
     </style>
   </defs>
 
   <g clip-path="url(#diveClip)">
-    <rect width="880" height="140" fill="{t["plate"]}"/>
+    <rect width="880" height="156" fill="{t["plate"]}"/>
+    <rect width="880" height="156" fill="url(#bladeAura)"/>
 
-    <!-- Two-layer scrolling pixel tunnel -->
+    <!-- Scrolling pixel tunnel -->
     <g class="scroll-far">{"".join(far_dots)}</g>
     <g class="scroll-near">{"".join(near_dots)}</g>
 
-    <!-- Diver + flickering pixel spark trail -->
-    <g class="diver-bob">
+    <!-- Speedlines -->
+    {"".join(sl_rects)}
+
+    <!-- Animated 16-bit Asta + Demon-Slayer Greatsword Dash -->
+    <g class="asta-dash">
       {"".join(trails)}
-      {"".join(sprite)}
+      {render_pixels(asta_base)}
+      <g class="frame-a">{render_overlay(flutter_a)}</g>
+      <g class="frame-b">{render_overlay(flutter_b)}</g>
     </g>
 
-    <!-- Bottom minimal caption strip -->
-    <text x="36" y="124" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.8" class="mono">NIGHT DIVE // DAY 295 OF 300</text>
-    <text x="844" y="124" text-anchor="end" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.8" class="mono">VERIFY BEFORE TRUST  ·  PATNA, INDIA</text>
+    <!-- Minimal bottom caption strip -->
+    <text x="36" y="140" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.8" class="mono">SURPASS YOUR LIMITS // DAY 295 OF 300</text>
+    <text x="844" y="140" text-anchor="end" fill="{t["muted"]}" font-size="9.5" letter-spacing="1.8" class="mono">VERIFY BEFORE TRUST  ·  PATNA, INDIA</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="879" height="139" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="879" height="155" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1"/>
 </svg>
 """
 
@@ -672,7 +760,7 @@ def main():
         write_svg(f"links-{mode}.svg", section_svg(t, "ELSEWHERE", "03 // LINKS"))
 
     status = "live GitHub GraphQL" if is_live else "local preview"
-    print(f"Generated 14 hardware-pixel SVGs in {ASSETS_DIR}/ ({status}).")
+    print(f"Generated 14 SVGs in {ASSETS_DIR}/ ({status}).")
 
 
 if __name__ == "__main__":
