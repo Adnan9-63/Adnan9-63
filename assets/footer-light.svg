@@ -2,11 +2,11 @@
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .wave { stroke-dasharray: 90 790; animation: sweep 5.5s linear infinite; }
-      @keyframes sweep { from { stroke-dashoffset: 880; } to { stroke-dashoffset: 0; } }
+      .stroke-run { stroke-dasharray: 84 796; animation: glide 6s linear infinite; }
+      @keyframes glide { from { stroke-dashoffset: 880; } to { stroke-dashoffset: 0; } }
     </style>
   </defs>
-  <line x1="0" y1="12" x2="880" y2="12" stroke="#e5e7eb" stroke-width="1"/>
-  <line x1="0" y1="12" x2="880" y2="12" stroke="#c8322b" stroke-width="1.4" class="wave"/>
-  <text x="440" y="48" text-anchor="middle" fill="#6b7280" font-size="10.5" letter-spacing="2.6" class="mono">PROVE THE OUTPUT  ·  SURPASS YOUR LIMITS  ·  BUILT IN INDIA</text>
+  <line x1="0" y1="14" x2="880" y2="14" stroke="#E5DFD2" stroke-width="1"/>
+  <line x1="0" y1="14" x2="880" y2="14" stroke="#B82A1E" stroke-width="1.5" class="stroke-run"/>
+  <text x="440" y="48" text-anchor="middle" fill="#8A8073" font-size="10.5" letter-spacing="2.6" class="mono">VERIFY BEFORE TRUST  ·  WRITE FROM SCRATCH  ·  PATNA, INDIA</text>
 </svg>
