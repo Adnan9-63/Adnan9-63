@@ -119,7 +119,7 @@
   <polygon points="30,314.5 36,318 30,321.5" fill="#0A0A09"/>
   <line x1="54" y1="318" x2="416" y2="318" stroke="#E8E7E2" stroke-width="1.6" stroke-linecap="round"/>
   <circle cx="58" cy="318" r="3" fill="#0A0A09" class="scrubber"/>
-  <text x="512" y="321.5" text-anchor="end" fill="#8F8F88" font-size="9.5" letter-spacing="1.2" class="mono">911 CONTRIBS</text>
+  <text x="512" y="321.5" text-anchor="end" fill="#8F8F88" font-size="9.5" letter-spacing="1.2" class="mono">919 CONTRIBS</text>
 
   <!-- ==================== RIGHT CARD: INCEPTION THINKING SPHERE ==================== -->
   <rect x="552.5" y="0.5" width="327" height="345" rx="16" fill="#FBFBF9" stroke="#E5E4DF" stroke-width="1"/>
